@@ -1,4 +1,4 @@
-# Publishes to npm when a version tag like v2.0.0 is pushed. npm trusts this workflow, so there is no token.
+# Publishes to npm when a version tag like v1.0.1 is pushed. npm trusts this workflow, so there is no token.
 name: publish
 on:
   push:

@@ -69,7 +69,7 @@ export class Sendr {
   async request<R = unknown>(method: string, path: string, r: Request = {}): Promise<R> {
     const url = new URL(this.#baseUrl + path);
     for (const [k, v] of Object.entries(r.query ?? {})) if (v !== undefined) url.searchParams.set(k, String(v));
-    const headers: Record<string, string> = { authorization: `Bearer ${this.#key}`, 'user-agent': 'sendr-js/2' };
+    const headers: Record<string, string> = { authorization: `Bearer ${this.#key}`, 'user-agent': 'sendr-js/1' };
     if (r.body !== undefined) headers['content-type'] = 'application/json';
     if (r.idempotencyKey) headers['idempotency-key'] = r.idempotencyKey;
     const body = r.body === undefined ? undefined : JSON.stringify(r.body);

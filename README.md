@@ -1,9 +1,9 @@
-# sendr-js
+# @sendrhq/sendr-js
 
 Send email with [Sendr](https://sendr.app) from Node.js and TypeScript. No dependencies.
 
 ```bash
-npm install sendr-js
+npm install @sendrhq/sendr-js
 ```
 
 Needs Node.js 20 or newer. Use it on your server only: an API key in browser or mobile code can be stolen.
@@ -13,7 +13,7 @@ Needs Node.js 20 or newer. Use it on your server only: an API key in browser or 
 Create a key under **API keys** at [platform.sendr.app](https://platform.sendr.app) and save it as `SENDR_API_KEY`.
 
 ```ts
-import { Sendr } from 'sendr-js';
+import { Sendr } from '@sendrhq/sendr-js';
 
 const sendr = new Sendr(); // reads SENDR_API_KEY, or: new Sendr('sk_...')
 
@@ -58,7 +58,7 @@ await sendr.emails.batch([email1, email2]); // up to 100, all accepted or none
 A failed call throws a `SendrError` with a `status`, a `code` and a `message`.
 
 ```ts
-import { SendrError } from 'sendr-js';
+import { SendrError } from '@sendrhq/sendr-js';
 
 try {
   await sendr.emails.send(email);
@@ -83,7 +83,7 @@ await sendr.emails.send(email, { idempotencyKey: `receipt-${order.id}` });
 Check that a webhook came from Sendr before you trust it. Pass the raw body, not parsed JSON.
 
 ```ts
-import { verifyWebhook } from 'sendr-js';
+import { verifyWebhook } from '@sendrhq/sendr-js';
 
 export async function POST(request: Request) {
   const event = await verifyWebhook(
@@ -126,10 +126,6 @@ do {
 ```
 
 Options: `new Sendr(key, { timeout: 60_000, retries: 2 })`.
-
-## Coming from version 1
-
-Version 2 is a new library for the new Sendr API, and version 1 no longer works with it. Create a new key, then use `new Sendr()` instead of `new SendrClient()`.
 
 ## License
 
